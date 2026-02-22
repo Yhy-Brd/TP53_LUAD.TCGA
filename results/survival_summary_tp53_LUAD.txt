@@ -1,0 +1,38 @@
+TCGA-LUAD OS Survival: TP53 MUT vs WT
+===================================
+
+N patients used:
+
+ WT MUT 
+ 56  52 
+
+Log-rank test (survdiff):
+Call:
+survdiff(formula = Surv(time, event) ~ tp53_status, data = df)
+
+                 N Observed Expected (O-E)^2/E (O-E)^2/V
+tp53_status=WT  56       20       26      1.38      3.62
+tp53_status=MUT 52       23       17      2.11      3.62
+
+ Chisq= 3.6  on 1 degrees of freedom, p= 0.06 
+
+Cox PH (tp53_status MUT vs WT):
+Call:
+coxph(formula = Surv(time, event) ~ tp53_status, data = df)
+
+  n= 108, number of events= 43 
+
+                 coef exp(coef) se(coef)     z Pr(>|z|)  
+tp53_statusMUT 0.5867    1.7980   0.3122 1.879   0.0602 .
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+               exp(coef) exp(-coef) lower .95 upper .95
+tp53_statusMUT     1.798     0.5562    0.9752     3.315
+
+Concordance= 0.565  (se = 0.044 )
+Likelihood ratio test= 3.54  on 1 df,   p=0.06
+Wald test            = 3.53  on 1 df,   p=0.06
+Score (logrank) test = 3.62  on 1 df,   p=0.06
+
+

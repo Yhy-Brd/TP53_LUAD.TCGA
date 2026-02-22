@@ -1,0 +1,13 @@
+# Data
+data/*.rds
+data/*.tsv
+data/*.gz
+data/TCGA-LUAD/
+
+# R
+.Rhistory
+.RData
+.Rproj.user
+
+# Logs
+logs/
